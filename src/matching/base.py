@@ -89,6 +89,10 @@ class BasePlayer:
     @abc.abstractmethod
     def get_favourite(self):
         """Placeholder for getting the player's favourite player."""
+        """TODO: Implement this function"""
+        if self.prefs:
+            return self.prefs[0]
+        return None
 
     @abc.abstractmethod
     def get_successors(self):

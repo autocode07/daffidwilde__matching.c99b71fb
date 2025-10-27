@@ -93,6 +93,8 @@ class BasePlayer:
     @abc.abstractmethod
     def get_successors(self):
         """Placeholder for getting the successors of a match."""
+        """TODO: Implement this function"""
+        raise NotImplementedError("Subclasses must implement get_successors method")
 
     @abc.abstractmethod
     def check_if_match_is_unacceptable(self):

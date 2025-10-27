@@ -203,6 +203,8 @@ class BaseGame(metaclass=abc.ABCMeta):
     @abc.abstractmethod
     def check_stability(self):
         """Placeholder for checking the stability of the matching."""
+        """TODO: Implement this function"""
+        pass
 
     @abc.abstractmethod
     def check_validity(self):

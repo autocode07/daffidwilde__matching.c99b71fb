@@ -149,13 +149,13 @@ class BaseGame(metaclass=abc.ABCMeta):
             unique_prefs = []
             for other in player.prefs:
                 if other not in unique_prefs:
-                    unique_prefs.append(other)
-                else:
                     warnings.warn(
                         PreferencesChangedWarning(
                             f"{player} has ranked {other} multiple times."
                         )
                     )
+                else:
+                    unique_prefs.append(other)
 
             if self.clean:
                 player.set_prefs(unique_prefs)

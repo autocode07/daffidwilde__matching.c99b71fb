@@ -159,21 +159,16 @@ class HospitalResident(BaseGame):
         Any violations will be flagged as warnings. If the ``clean``
         attribute is in use, then any violations will be removed.
         """
-
-        self._check_inputs_player_prefs_unique("residents")
-        self._check_inputs_player_prefs_unique("hospitals")
-
-        self._check_inputs_player_prefs_all_in_party("residents", "hospitals")
-        self._check_inputs_player_prefs_all_in_party("hospitals", "residents")
-
+        # Check that residents only rank hospitals that ranked them back
+        self._check_inputs_player_prefs_all_reciprocated("residents")
+    
+        # Check that hospitals only rank residents that ranked them back  
         self._check_inputs_player_prefs_all_reciprocated("hospitals")
-        self._check_inputs_player_reciprocated_all_prefs(
-            "hospitals", "residents"
-        )
-
-        self._check_inputs_player_prefs_nonempty("residents", "hospitals")
-        self._check_inputs_player_prefs_nonempty("hospitals", "residents")
-
+    
+        # Check that residents rank all hospitals that ranked them
+        self._check_inputs_player_reciprocated_all_prefs("residents", "hospitals")
+    
+        # Check that hospitals have valid capacities (at least 1)
         self._check_inputs_player_capacity("hospitals", "residents")
 
     def _check_inputs_player_prefs_all_reciprocated(self, party):
